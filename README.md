@@ -64,7 +64,18 @@ Copy-Item .env.example .env
 
 ### 3. Chuẩn bị và chạy pipeline
 
-Đặt các file CSV theo tháng vào `data/raw/`, sau đó chạy:
+Tạo thư mục `data` cùng các thư mục con `raw` và `processed` từ thư mục gốc dự án:
+
+```powershell
+New-Item -ItemType Directory -Force -Path data\raw, data\processed
+```
+
+Tải hai file dữ liệu mẫu vào `data/raw/`:
+
+- [Sales_April_2019.csv](https://raw.githubusercontent.com/chrisokoth/Sales_Data/master/Sales_April_2019.csv)
+- [Sales_May_2019.csv](https://raw.githubusercontent.com/chrisokoth/Sales_Data/master/Sales_May_2019.csv)
+
+Sau đó chạy pipeline:
 
 ```bash
 python etl_process.py
